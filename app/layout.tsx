@@ -41,7 +41,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${firaCode.variable} h-full antialiased`} suppressHydrationWarning>
-      <body className="flex min-h-full flex-col overflow-x-hidden">
+      <body
+        className="flex min-h-full flex-col overflow-x-hidden"
+        suppressHydrationWarning
+      >
         <ThemeProvider
           attribute="data-theme"
           defaultTheme="system"
