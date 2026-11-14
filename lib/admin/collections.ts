@@ -5,7 +5,7 @@ export type FieldConfig = {
   name: string;
   label: string;
   /** `lines` edits a string list as one entry per line. `skills` edits named icon rows. */
-  kind: "text" | "textarea" | "lines" | "select" | "skills";
+  kind: "text" | "textarea" | "lines" | "select" | "skills" | "checkbox";
   options?: readonly string[];
   hint?: string;
 };
@@ -28,9 +28,11 @@ export const collections = {
       { name: "start", label: "Start", kind: "text", hint: "e.g. Mar 2025" },
       { name: "end", label: "End", kind: "text", hint: "Leave empty for your current role." },
       { name: "achievements", label: "Achievements", kind: "lines", hint: "One per line." },
+      { name: "internship", label: "Internship (shown under #internships)", kind: "checkbox" },
     ],
     title: (item) => `${String(item.role)} — ${String(item.company)}`,
-    subtitle: (item) => `${String(item.start)} – ${String(item.end) || "present"}`,
+    subtitle: (item) =>
+      `${String(item.start)} – ${String(item.end) || "present"}${item.internship ? " · internship" : ""}`,
   },
   skills: {
     noun: "skill group",

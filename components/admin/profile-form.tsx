@@ -58,7 +58,7 @@ export function ProfileForm({ profile }: { profile: ProfileData }) {
       <TextareaField
         id="profile-roles"
         label="Highlighted roles"
-        hint="One per line. Shown in the accent color in the hero."
+        hint="One per line. Used in the hero title only when the headline is empty."
         rows={3}
         value={roles}
         error={errors.roles}
@@ -67,6 +67,7 @@ export function ProfileForm({ profile }: { profile: ProfileData }) {
       <TextareaField
         id="profile-headline"
         label="Headline"
+        hint="Shown as the hero title. Separate parts with |, e.g. Software Engineer | Node.js & NestJS."
         rows={2}
         value={values.headline}
         error={errors.headline}

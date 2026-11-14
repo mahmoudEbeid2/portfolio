@@ -2,11 +2,19 @@ import { Container } from "@/components/ui/container";
 import { SectionTitle } from "@/components/ui/section-title";
 import type { ExperienceItem } from "@/lib/content";
 
-export function ExperienceTimeline({ items }: { items: readonly ExperienceItem[] }) {
+type ExperienceTimelineProps = {
+  items: readonly ExperienceItem[];
+  /** Section anchor and title, e.g. "experience" or "internships". */
+  name?: string;
+};
+
+export function ExperienceTimeline({ items, name = "experience" }: ExperienceTimelineProps) {
+  if (items.length === 0) return null;
+
   return (
-    <section aria-labelledby="experience" className="reveal py-12">
+    <section aria-labelledby={name} className="reveal py-12">
       <Container className="flex flex-col gap-12">
-        <SectionTitle id="experience" name="experience" />
+        <SectionTitle id={name} name={name} />
         <ol className="flex flex-col gap-6 border-l border-primary pl-6">
           {items.map((item) => (
             <li

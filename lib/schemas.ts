@@ -66,6 +66,8 @@ export const experienceSchema = z.object({
   start: text,
   end: text,
   achievements: z.array(requiredText),
+  // Internships get their own section on the About page.
+  internship: z.boolean().default(false),
 });
 
 export const educationSchema = z.object({

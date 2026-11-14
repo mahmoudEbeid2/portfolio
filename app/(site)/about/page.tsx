@@ -40,7 +40,11 @@ export default async function AboutPage() {
       </Container>
       <AboutIntro profile={profile} />
       <Skills groups={skills} />
-      <ExperienceTimeline items={experience} />
+      <ExperienceTimeline items={experience.filter((item) => !item.internship)} />
+      <ExperienceTimeline
+        name="internships"
+        items={experience.filter((item) => item.internship)}
+      />
       <EducationCourses education={education} courses={courses} />
       <FunFacts facts={funFacts} />
     </>
