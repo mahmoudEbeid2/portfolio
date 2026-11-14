@@ -1,4 +1,5 @@
 import { ExperienceTimeline } from "@/components/about/experience-timeline";
+import { VolunteeringTimeline } from "@/components/about/volunteering-timeline";
 import { AboutPreview } from "@/components/sections/about-preview";
 import { BeyondCode } from "@/components/sections/beyond-code";
 import { Contacts } from "@/components/sections/contacts";
@@ -7,6 +8,7 @@ import { Hero } from "@/components/sections/hero";
 import { QuoteBlock } from "@/components/sections/quote-block";
 import { Skills } from "@/components/sections/skills";
 import { PersonJsonLd } from "@/components/seo/person-json-ld";
+import { isVolunteering } from "@/lib/activities";
 import {
   getActivities,
   getExperience,
@@ -37,7 +39,8 @@ export default async function HomePage() {
         name="internships"
         items={experience.filter((item) => item.internship)}
       />
-      <BeyondCode activities={activities} />
+      <VolunteeringTimeline items={activities.filter(isVolunteering)} />
+      <BeyondCode activities={activities.filter((item) => !isVolunteering(item))} />
       <Skills groups={skills} />
       <AboutPreview profile={profile} />
       <Contacts profile={profile} />
