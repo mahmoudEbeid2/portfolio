@@ -4,10 +4,13 @@ import { AboutIntro } from "@/components/about/about-intro";
 import { EducationCourses } from "@/components/about/education-courses";
 import { ExperienceTimeline } from "@/components/about/experience-timeline";
 import { FunFacts } from "@/components/about/fun-facts";
+import { VolunteeringTimeline } from "@/components/about/volunteering-timeline";
 import { Skills } from "@/components/sections/skills";
 import { Container } from "@/components/ui/container";
 import { PageTitle } from "@/components/ui/page-title";
+import { isVolunteering } from "@/lib/activities";
 import {
+  getActivities,
   getCourses,
   getEducation,
   getExperience,
@@ -24,13 +27,14 @@ export const metadata: Metadata = {
 };
 
 export default async function AboutPage() {
-  const [profile, skills, experience, education, courses, funFacts] = await Promise.all([
+  const [profile, skills, experience, education, courses, funFacts, activities] = await Promise.all([
     getProfile(),
     getSkills(),
     getExperience(),
     getEducation(),
     getCourses(),
     getFunFacts(),
+    getActivities(),
   ]);
 
   return (
@@ -45,6 +49,7 @@ export default async function AboutPage() {
         name="internships"
         items={experience.filter((item) => item.internship)}
       />
+      <VolunteeringTimeline items={activities.filter(isVolunteering)} />
       <EducationCourses education={education} courses={courses} />
       <FunFacts facts={funFacts} />
     </>

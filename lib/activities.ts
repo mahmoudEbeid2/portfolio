@@ -15,6 +15,13 @@ export const activityTabLabels: Record<ActivityType, string> = {
 
 const HOME_LIMIT = 3;
 
+/** Shown in their own #volunteering section instead of #beyond-code. */
+const VOLUNTEERING_TYPES: readonly ActivityType[] = ["volunteering", "community"];
+
+export function isVolunteering({ type }: ActivityItem): boolean {
+  return VOLUNTEERING_TYPES.includes(type);
+}
+
 const monthYear = new Intl.DateTimeFormat("en-US", {
   month: "short",
   year: "numeric",
