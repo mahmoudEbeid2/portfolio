@@ -1,15 +1,15 @@
 import { ExperienceTimeline } from "@/components/about/experience-timeline";
 import { VolunteeringTimeline } from "@/components/about/volunteering-timeline";
 import { AboutPreview } from "@/components/sections/about-preview";
+import { ActivitySection } from "@/components/sections/activity-section";
 import { BeyondCode } from "@/components/sections/beyond-code";
-import { Certificates } from "@/components/sections/certificates";
 import { Contacts } from "@/components/sections/contacts";
 import { FeaturedProjects } from "@/components/sections/featured-projects";
 import { Hero } from "@/components/sections/hero";
 import { QuoteBlock } from "@/components/sections/quote-block";
 import { Skills } from "@/components/sections/skills";
 import { PersonJsonLd } from "@/components/seo/person-json-ld";
-import { isBeyondCode, isCertificate, isVolunteering } from "@/lib/activities";
+import { isBeyondCode, isCertificate, isCompetition, isVolunteering } from "@/lib/activities";
 import {
   getActivities,
   getExperience,
@@ -41,7 +41,16 @@ export default async function HomePage() {
         items={experience.filter((item) => item.internship)}
       />
       <VolunteeringTimeline items={activities.filter(isVolunteering)} />
-      <Certificates items={activities.filter(isCertificate)} />
+      <ActivitySection
+        name="certificates"
+        type="certificate"
+        items={activities.filter(isCertificate)}
+      />
+      <ActivitySection
+        name="competitions"
+        type="competition"
+        items={activities.filter(isCompetition)}
+      />
       <BeyondCode activities={activities.filter(isBeyondCode)} />
       <Skills groups={skills} />
       <AboutPreview profile={profile} />
