@@ -5,10 +5,11 @@ import { EducationCourses } from "@/components/about/education-courses";
 import { ExperienceTimeline } from "@/components/about/experience-timeline";
 import { FunFacts } from "@/components/about/fun-facts";
 import { VolunteeringTimeline } from "@/components/about/volunteering-timeline";
+import { Certificates } from "@/components/sections/certificates";
 import { Skills } from "@/components/sections/skills";
 import { Container } from "@/components/ui/container";
 import { PageTitle } from "@/components/ui/page-title";
-import { isVolunteering } from "@/lib/activities";
+import { isCertificate, isVolunteering } from "@/lib/activities";
 import {
   getActivities,
   getCourses,
@@ -51,6 +52,7 @@ export default async function AboutPage() {
       />
       <VolunteeringTimeline items={activities.filter(isVolunteering)} />
       <EducationCourses education={education} courses={courses} />
+      <Certificates items={activities.filter(isCertificate)} />
       <FunFacts facts={funFacts} />
     </>
   );
