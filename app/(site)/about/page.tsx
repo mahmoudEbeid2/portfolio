@@ -28,15 +28,16 @@ export const metadata: Metadata = {
 };
 
 export default async function AboutPage() {
-  const [profile, skills, experience, education, courses, funFacts, activities] = await Promise.all([
-    getProfile(),
-    getSkills(),
-    getExperience(),
-    getEducation(),
-    getCourses(),
-    getFunFacts(),
-    getActivities(),
-  ]);
+  const [profile, skills, experience, education, courses, funFacts, activities] =
+    await Promise.all([
+      getProfile(),
+      getSkills(),
+      getExperience(),
+      getEducation(),
+      getCourses(),
+      getFunFacts(),
+      getActivities(),
+    ]);
 
   return (
     <>
@@ -50,7 +51,6 @@ export default async function AboutPage() {
         name="internships"
         items={experience.filter((item) => item.internship)}
       />
-      <VolunteeringTimeline items={activities.filter(isVolunteering)} />
       <EducationCourses education={education} courses={courses} />
       <ActivitySection
         name="certificates"
@@ -62,6 +62,7 @@ export default async function AboutPage() {
         type="competition"
         items={activities.filter(isCompetition)}
       />
+      <VolunteeringTimeline items={activities.filter(isVolunteering)} />
       <FunFacts facts={funFacts} />
     </>
   );

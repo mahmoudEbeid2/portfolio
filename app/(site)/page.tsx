@@ -35,12 +35,12 @@ export default async function HomePage() {
       <Hero profile={profile} />
       <QuoteBlock quote={quote} />
       <FeaturedProjects projects={projects} />
+      <Skills groups={skills} />
       <ExperienceTimeline items={experience.filter((item) => !item.internship)} />
       <ExperienceTimeline
         name="internships"
         items={experience.filter((item) => item.internship)}
       />
-      <VolunteeringTimeline items={activities.filter(isVolunteering)} />
       <ActivitySection
         name="certificates"
         type="certificate"
@@ -51,8 +51,8 @@ export default async function HomePage() {
         type="competition"
         items={activities.filter(isCompetition)}
       />
+      <VolunteeringTimeline items={activities.filter(isVolunteering)} />
       <BeyondCode activities={activities.filter(isBeyondCode)} />
-      <Skills groups={skills} />
       <AboutPreview profile={profile} />
       <Contacts profile={profile} />
     </>
