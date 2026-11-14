@@ -15,6 +15,14 @@ function separator(index: number, total: number): string {
   return index === total - 1 ? " and " : ", ";
 }
 
+/** The headline doubles as the hero title; `|` splits it into accent-separated parts. */
+function headlineParts(headline: string): string[] {
+  return headline
+    .split("|")
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
 export function Hero({ profile }: { profile: Profile }) {
   const { name, fullName, roles, headline, photo, cvUrl } = profile;
 
@@ -23,16 +31,26 @@ export function Hero({ profile }: { profile: Profile }) {
       <Container className="grid items-center gap-12 md:grid-cols-[1fr_minmax(0,420px)]">
         <div className="flex flex-col items-start gap-6">
           <h1 id="hero-title" className="text-[32px] font-semibold">
-            {name} is a{" "}
-            {roles.map((role, index) => (
-              <Fragment key={role}>
-                {separator(index, roles.length)}
-                <span className="text-primary">{role}</span>
-              </Fragment>
-            ))}
+            {headline ? (
+              headlineParts(headline).map((part, index) => (
+                <Fragment key={part}>
+                  {index > 0 && <span className="text-primary"> | </span>}
+                  {part}
+                </Fragment>
+              ))
+            ) : (
+              <>
+                {name} is a{" "}
+                {roles.map((role, index) => (
+                  <Fragment key={role}>
+                    {separator(index, roles.length)}
+                    <span className="text-primary">{role}</span>
+                  </Fragment>
+                ))}
+              </>
+            )}
             <span aria-hidden="true" className="caret" />
           </h1>
-          {headline && <p>{headline}</p>}
           <div className="flex flex-wrap gap-4">
             <ButtonLink href="/contacts">Contact me !!</ButtonLink>
             {cvUrl && <CvButton {...getCvLink(cvUrl)} />}
