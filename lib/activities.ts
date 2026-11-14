@@ -27,9 +27,14 @@ export function isCertificate({ type }: ActivityItem): boolean {
   return type === "certificate";
 }
 
+/** Shown in their own #competitions section instead of #beyond-code. */
+export function isCompetition({ type }: ActivityItem): boolean {
+  return type === "competition";
+}
+
 /** What's left for the #beyond-code preview once the dedicated sections take theirs. */
 export function isBeyondCode(item: ActivityItem): boolean {
-  return !isVolunteering(item) && !isCertificate(item);
+  return !isVolunteering(item) && !isCertificate(item) && !isCompetition(item);
 }
 
 const monthYear = new Intl.DateTimeFormat("en-US", {
