@@ -33,6 +33,10 @@ export default async function HomePage() {
       <QuoteBlock quote={quote} />
       <FeaturedProjects projects={projects} />
       <ExperienceTimeline items={experience.filter((item) => !item.internship)} />
+      <ExperienceTimeline
+        name="internships"
+        items={experience.filter((item) => item.internship)}
+      />
       <BeyondCode activities={activities} />
       <Skills groups={skills} />
       <AboutPreview profile={profile} />
