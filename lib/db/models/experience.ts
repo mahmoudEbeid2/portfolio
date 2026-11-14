@@ -13,6 +13,7 @@ const experienceSchema = new Schema<ExperienceDocument>(
     // Empty means this is the current role.
     end: { type: String, default: "" },
     achievements: { type: [String], default: [] },
+    internship: { type: Boolean, default: false },
     order: { type: Number, default: 0, index: true },
   },
   { timestamps: true, versionKey: false },

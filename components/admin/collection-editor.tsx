@@ -12,17 +12,19 @@ import type { AdminItem } from "@/lib/admin/types";
 import type { SkillItem } from "@/lib/schemas";
 import { Button } from "@/components/ui/button";
 import { ConfirmButton } from "./confirm-button";
-import { SelectField, TextareaField, TextField } from "./fields";
+import { CheckboxField, SelectField, TextareaField, TextField } from "./fields";
 import { SkillsField } from "./skills-field";
 import { SortableList } from "./sortable-list";
 import { useAction } from "./use-action";
 
-type FormValues = Record<string, string | SkillItem[]>;
+type FormValue = string | SkillItem[] | boolean;
+type FormValues = Record<string, FormValue>;
 
 function toForm(fields: readonly FieldConfig[], item?: AdminItem): FormValues {
   return Object.fromEntries(
     fields.map(({ name, kind, options }) => {
       const value = item?.[name];
+      if (kind === "checkbox") return [name, value === true];
       if (kind === "skills") return [name, (value ?? []) as SkillItem[]];
       if (Array.isArray(value)) return [name, value.join("\n")];
       return [name, value ?? options?.[0] ?? ""];
@@ -75,13 +77,24 @@ function ItemForm({ collection, config, item, onClose }: ItemFormProps) {
       {config.fields.map(({ name, label, kind, hint, options }) => {
         const value = values[name] ?? "";
         const id = `${collection}-${item?.id ?? "new"}-${name}`;
-        const onChange = (next: string | SkillItem[]) =>
+        const onChange = (next: FormValue) =>
           setValues((current) => ({ ...current, [name]: next }));
 
-        if (typeof value !== "string")
+        if (kind === "checkbox")
+          return (
+            <CheckboxField
+              key={name}
+              id={id}
+              label={label}
+              checked={value === true}
+              onChange={onChange}
+            />
+          );
+        if (Array.isArray(value))
           return (
             <SkillsField key={name} id={id} value={value} errors={errors} onChange={onChange} />
           );
+        if (typeof value !== "string") return null;
 
         const shared = { id, label, hint, error: errors[name], value, onChange };
         if (kind === "select")
