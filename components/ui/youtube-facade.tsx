@@ -3,12 +3,19 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { PlayIcon } from "@/components/ui/icons";
-import { isYouTubeId, youTubeEmbedUrl, youTubeThumbnail } from "@/lib/youtube";
+import {
+  isYouTubeId,
+  youTubeEmbedUrl,
+  youTubeLargeThumbnail,
+  youTubeThumbnail,
+} from "@/lib/youtube";
 
 type YouTubeFacadeProps = {
   id: string;
   title: string;
   sizes?: string;
+  /** Asks for the HD thumbnail, for players shown at full width. */
+  highRes?: boolean;
 };
 
 const IFRAME_PERMISSIONS =
@@ -19,8 +26,10 @@ export function YouTubeFacade({
   id,
   title,
   sizes = "(min-width: 640px) 480px, 100vw",
+  highRes = false,
 }: YouTubeFacadeProps) {
   const [playing, setPlaying] = useState(false);
+  const [largeFailed, setLargeFailed] = useState(false);
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
   // The button disappears on click, so focus moves to the player that replaced it.
@@ -29,6 +38,7 @@ export function YouTubeFacade({
   }, [playing]);
 
   if (!isYouTubeId(id)) return null;
+  const useLarge = highRes && !largeFailed;
 
   return (
     <div className="relative aspect-video bg-background">
@@ -49,7 +59,14 @@ export function YouTubeFacade({
           onClick={() => setPlaying(true)}
           className="group absolute inset-0 flex items-center justify-center focus-visible:outline-offset-[-4px]"
         >
-          <Image src={youTubeThumbnail(id)} alt="" fill sizes={sizes} className="object-cover" />
+          <Image
+            src={useLarge ? youTubeLargeThumbnail(id) : youTubeThumbnail(id)}
+            alt=""
+            fill
+            sizes={sizes}
+            onError={() => setLargeFailed(true)}
+            className="object-cover"
+          />
           <span className="relative flex size-14 items-center justify-center border border-primary bg-background text-primary transition-colors group-hover:bg-primary group-hover:text-background group-focus-visible:bg-primary group-focus-visible:text-background">
             <PlayIcon className="size-6" />
           </span>
