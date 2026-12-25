@@ -15,6 +15,28 @@ export const activityTabLabels: Record<ActivityType, string> = {
 
 const HOME_LIMIT = 3;
 
+/** Shown in their own #volunteering section instead of #beyond-code. */
+const VOLUNTEERING_TYPES: readonly ActivityType[] = ["volunteering", "community"];
+
+export function isVolunteering({ type }: ActivityItem): boolean {
+  return VOLUNTEERING_TYPES.includes(type);
+}
+
+/** Shown in their own #certificates section instead of #beyond-code. */
+export function isCertificate({ type }: ActivityItem): boolean {
+  return type === "certificate";
+}
+
+/** Shown in their own #competitions section instead of #beyond-code. */
+export function isCompetition({ type }: ActivityItem): boolean {
+  return type === "competition";
+}
+
+/** What's left for the #beyond-code preview once the dedicated sections take theirs. */
+export function isBeyondCode(item: ActivityItem): boolean {
+  return !isVolunteering(item) && !isCertificate(item) && !isCompetition(item);
+}
+
 const monthYear = new Intl.DateTimeFormat("en-US", {
   month: "short",
   year: "numeric",
