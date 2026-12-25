@@ -4,7 +4,7 @@ export type ActionResult =
   | { ok: true; message?: string }
   | { ok: false; message: string; fieldErrors?: Record<string, string> };
 
-export type AdminValue = string | string[] | SkillItem[];
+export type AdminValue = string | string[] | SkillItem[] | boolean;
 
 /** A list row as the dashboard edits it. */
 export type AdminItem = { id: string } & Record<string, AdminValue>;
