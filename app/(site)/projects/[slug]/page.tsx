@@ -50,14 +50,18 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             &lt;- all projects
           </Link>
           <SectionTitle as="h1" name={project.slug} />
-          <p className="text-xl text-white">{project.title}</p>
+          {/* Single-word titles already read the same as the slug above. */}
+          {project.title.toLowerCase() !== project.slug && (
+            <p className="text-xl text-white">{project.title}</p>
+          )}
           <p className="max-w-3xl">{project.summary}</p>
         </header>
 
         <ProjectMeta project={project} />
         <ProjectLinks links={project.links} />
 
-        {project.cover && (
+        {/* A demo video shows more than the cover, so it takes its place. */}
+        {project.cover && project.videos.length === 0 && (
           <div className="relative aspect-video border border-line">
             <Image
               src={project.cover}
