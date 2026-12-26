@@ -28,13 +28,7 @@ export default async function ProjectsPage() {
           category: project.category,
           isOpenSource: project.isOpenSource,
           featured: project.featured,
-          card: (
-            <ProjectCard
-              project={project}
-              compact={!project.featured}
-              priority={project === firstFeatured}
-            />
-          ),
+          card: <ProjectCard project={project} priority={project === firstFeatured} />,
         }))}
       />
     </Container>
