@@ -10,19 +10,12 @@ import { ProjectLinkButton } from "./project-link-button";
 
 type ProjectCardProps = {
   project: Project;
-  /** Hides the cover image (used for small projects). */
-  compact?: boolean;
   /** Preloads the cover; use it on the card that's the page's largest paint. */
   priority?: boolean;
   className?: string;
 };
 
-export function ProjectCard({
-  project,
-  compact = false,
-  priority = false,
-  className,
-}: ProjectCardProps) {
+export function ProjectCard({ project, priority = false, className }: ProjectCardProps) {
   const { slug, title, summary, cover, stack, links, videos, isOpenSource, isTeamProject } =
     project;
   const href = `/projects/${slug}`;
@@ -35,7 +28,7 @@ export function ProjectCard({
 
   return (
     <Card as="article" className={cn("project-card h-full", className)}>
-      {!compact && cover && (
+      {cover && (
         <Link
           href={href}
           tabIndex={-1}
